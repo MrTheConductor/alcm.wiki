@@ -1,6 +1,6 @@
 # Welcome to the Advanced LCM wiki!
 
-Advanced LCM is a ground-up rewrite of the Floatwheel LED Control Module (LCM). It adds several new features, safety enhancements, and an event-driven architecture designed to be more reliable and maintainable. The project contains a built-in unit test infrastructure and many code modules are MISRA-C compliant. All features and settings can be changed from the board itself, no external app or software required!
+Advanced LCM is a ground-up rewrite of the Floatwheel LED Control Module (LCM). It adds several new features, safety enhancements, and an event-driven architecture designed to be more reliable and maintainable. The project contains a built-in unit test infrastructure and many code modules are MISRA-C compliant. All features and settings can be [changed from the board itself](https://github.com/MrTheConductor/alcm/wiki/Device-First-Philosophy), no external app or software required!
 
 ## Features
 
