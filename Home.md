@@ -25,11 +25,12 @@ At the moment, the ALCM is only known to be compatible with the Floatwheel upgra
 By default, ALCM settings are similar to Floatwheel's factory settings. Basic operations are all you need to know if you don't want to customize anything.
 
 * **Power on**: press button
-* **Power off[^1]**: press and hold button
+* **Power off**: press and hold button
 * **Toggle all LEDs**: single-click button
 * **Toggle beeper**: double-click button (on mute status bar briefly flashes red)
 
-[^1]: All LCM hardware has a problem at low-voltage where it cannot detect button presses properly. If this happens, plug in the charger or wait 10 minutes for the auto-shutdown.
+> [!IMPORTANT]
+All LCM hardware has a problem at low-voltage where it cannot detect button presses properly. If this happens, plug in the charger or wait 10 minutes for the auto-shutdown.
 
 ## Advanced Operations
 
