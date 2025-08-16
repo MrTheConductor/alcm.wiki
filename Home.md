@@ -50,15 +50,17 @@ Settings mode works a bit like an old clock radio. One setting is active at a ti
 
 Single-clicking the button will advance through the following settings in this order:
 
-* **Headlight brightness**: Indicated by flashing headlights
-* **Status LED brightness**: Indicated by flashing status LEDs
-* **Custom LED color**: Indicated by a brief RGB pattern on LEDs
-* **Boot animation**: Indicated by a blue flash - animation displayed on bootup
-* **Idle animation**: Indicated by a green flash - animation displayed after idling for several seconds
-* **Dozing animation**: Indicated by an orange flash - animation displayed after idling for several minutes
-* **Always on animation**: Indicated by a white flash - animation displayed while riding
-* **Shutdown animation**: Indicated by a red flash - animation displayed while shutting down
+| Setting | Indication | Description | Notes |
+| --- | --- | --- | --- |
+| **Headlight brightness** | Flashing headlights | Headlight/tail light intensity | Off - Full Brightness |
+| **Status LED brightness** | Flashing status LEDs | Status LED intensity | N/A on XRV |
+| **Custom LED color** | 🔴🟢🔵 RGB Flash | Color applied to footpad indicator and certain animations | Cycle through full color spectrum |
+| **Boot animation** | 🔵🔵🔵 Blue flash | Animation displayed on bootup | Displayed for ~5 seconds |
+| **Idle animation** | 🟢🟢🟢 Green flash | Animation displayed after idling for several seconds | Will hide battery indicator |
+| **Dozing animation** | 🟠🟠🟠 Orange flash | Animation displayed after idling for several minutes | Displayed when board is sleeping |
+| **Always on animation** | ⚪⚪⚪ White flash | Animation displayed while riding | 😎 |
+| **Shutdown animation** | 🔴🔴🔴 Red flash | Animation displayed while shutting down | Displayed for ~1 second |
 
-If the animation selected is black (no LEDs) it is disabled.  For example, if you don't want a shutdown animation, leave it black.
+If the animation selected is black (⚫⚫⚫ no LEDs) it is disabled.  For example, if you don't want a shutdown animation, leave it black.
 
 Some animations are affected by the custom LED color. For example, you can change the classic Floatwheel boot animation to purple or orange to match your board's aesthetic.
