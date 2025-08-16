@@ -3,6 +3,19 @@ The ALCM displays the battery level when the board is idle or moving very slowly
 
 When the battery level approaches 15% (considered low-battery) the indicator will turn yellow and will remain on, even while riding normally. This is intended to get the rider's attention.  Below 5%, the indicator will start flashing red, indicating the battery is reaching critically low.  Continuing to ride past the critically low threshold will cause pushback and eventual shutdown.
 
+| Display | Battery Level |
+| --- | --- |
+| ⚪⚪⚪⚪⚪⚪⚪⚪⚪⚪ | Fully charged |
+| ⚪⚪⚪⚪⚪⚪⚪⚪⚪⚫ | 90% |
+| ⚪⚪⚪⚪⚪⚪⚪⚪⚫⚫ | 80% |
+| ⚪⚪⚪⚪⚪⚪⚪⚫⚫⚫ | 70% |
+| ⚪⚪⚪⚪⚪⚪⚫⚫⚫⚫ | 60% |
+| ⚪⚪⚪⚪⚪⚫⚫⚫⚫⚫ | 50% |
+| ⚪⚪⚪⚪⚫⚫⚫⚫⚫⚫ | 40% |
+| ⚪⚪⚪⚫⚫⚫⚫⚫⚫⚫ | 30% |
+| 🟡🟡⚫⚫⚫⚫⚫⚫⚫⚫ | 20% |
+| 🔴⚫⚫⚫⚫⚫⚫⚫⚫⚫ | <10% |
+
 ## Battery Curves
 The battery level is an estimate based on the pack's voltage. The original FW firmware used a table of voltage values to estimate the remaining battery capacity. This technique works quite well, but it has to be optimized and tailored for each battery pack. This means there are unique versions of the LCM for PintV, XRV, GTV, ADV, etc... it also means riders need a unique LCM version for non-standard size packs.
 
