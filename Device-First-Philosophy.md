@@ -14,3 +14,4 @@ At the moment, there is **no app support in ALCM**. If you really want/need app 
 | Configure animations | ❌ | ❌ | ✅ |
 | Configure custom color | ❌ | ❌ | ✅ |
 | Turn off board with app | ❌ | 📱 | ❌ |
+| Anti-theft, board lockout | ❌ | 📱 | ❌ |
