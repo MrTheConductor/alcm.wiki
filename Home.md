@@ -10,7 +10,7 @@ Advanced LCM is a ground-up rewrite of the Floatwheel LED Control Module (LCM). 
 * Independent brightness control for headlights and status LEDs
 * Customizable status color to match your board's theme
 * Maintains expected functionality: auto-reverse LEDs, [battery display](https://github.com/MrTheConductor/alcm/wiki/Battery-Information), footpad status, duty-cycle warning, etc.
-* Hundreds of additional safety checks
+* Hundreds of additional [safety checks and fault reporting](https://github.com/MrTheConductor/alcm/wiki/Fault-Mode)
 * Auto shutdown after 10 minutes of inactivity
 * Headlight dimming when the board is vertical ("mall grab")
 * Auto idle/dozing when the board is rolled on its side
