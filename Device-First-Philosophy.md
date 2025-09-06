@@ -2,7 +2,7 @@
 Apps are great, but sometimes I just want to ride without my phone. The ALCM design has adopted a device first priority, meaning, most of the settings normally found on external apps can be changed directly from the board itself. Always want the headlights off when you turn on your board? Want to dim the status bar for riding at night?  You can do that - directly from the board, no app required.
 
 ## App Support
-At the moment, there is **no app support in ALCM**. If you really want/need app support, you may be better off sticking with the community-based LCM.
+At the moment, there is **no app support in ALCM**. If you really want/need app support, you may be better off sticking with the [community-based LCM](https://github.com/surfdado/floatwheel/tree/main/LCM).
 
 ## Settings Comparison
 | Setting | FW LCM | Community LCM | ALCM |
