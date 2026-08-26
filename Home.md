@@ -15,6 +15,7 @@ Advanced LCM is a ground-up rewrite of the Floatwheel LED Control Module (LCM). 
 * Headlight dimming when the board is vertical ("mall grab")
 * Auto idle/dozing when the board is rolled on its side
 * Persistent settings
+* App support for enabling/disabling headlights, status bar, and locking board
 
 ## Compatibility
 
