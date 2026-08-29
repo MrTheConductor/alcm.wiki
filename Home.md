@@ -62,8 +62,11 @@ Single-clicking the button will advance through the following settings in this o
 | **Always on animation** | ⚪⚪⚪ White flash | Animation displayed while riding | 😎 |
 | **Shutdown animation** | 🔴🔴🔴 Red flash | Animation displayed while shutting down | Displayed for ~1 second |
 
-If the animation selected is black (⚫⚫⚫ no LEDs) it is disabled.  For example, if you don't want a shutdown animation, leave it black.
+> [!NOTE]
+> If the animation selected is black (⚫⚫⚫ no LEDs) it is disabled.  For example, if you don't want a shutdown animation, leave it black.
 
-Some animations are affected by the custom LED color. For example, you can change the classic Floatwheel boot animation to purple or orange to match your board's aesthetic.
+> [!TIP]
+> Some animations are affected by the custom LED color. For example, you can change the classic Floatwheel boot animation to purple or orange to match your board's aesthetic.
 
-[^1]: Note: if the dozing animation is disabled/blank, the status LEDs will be turned off while idle.
+> [!IMPORTANT]
+> If the dozing animation is disabled/blank, the status LEDs will be turned off while idle.
