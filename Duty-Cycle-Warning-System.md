@@ -1,5 +1,3 @@
-# Duty Cycle Warning System
-
 ## Overview
 
 The LCM continuously monitors the VESC's motor duty cycle while riding. Duty cycle is a measure of how hard the motor controller is working relative to its available headroom — as it climbs toward 100%, the controller is running out of room to deliver more power, which is the condition that precedes a sudden power cutout ("nosedive"). The status bar LEDs give the rider a progressive, at-a-glance warning as duty cycle rises, so there's time to react before it becomes a hard cutout.
