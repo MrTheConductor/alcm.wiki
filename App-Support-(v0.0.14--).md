@@ -1,128 +1,74 @@
-# App Integration (Phone App / Refloat LED Control)
+# Phone Apps
 
-ALCM can be controlled from a phone app or from Refloat's own config UI, using
-Refloat's "LCM" (Light Control Module) protocol — a small extension riding on
-top of the standard VESC serial link (`COMM_CUSTOM_APP_DATA`). Any app or tool
-that speaks this same protocol should work with ALCM; there is no ALCM-specific
-app.
+You don't need an app for anything on your board, since [everything can be set from the board itself](Device-First-Philosophy). If you like using one, ALCM works with apps that control lights through the Refloat package on your motor controller. There's no ALCM-specific app.
 
-**Requirements:**
-- ALCM built with the `ENABLE_APP_INTEGRATION` feature flag (v0.0.14+).
-- Refloat's LED hardware type set to **External** (this is what the
-  General ▸ "LEDs On" checkbox below actually toggles).
+## What you need
 
-This page tracks what has actually been confirmed against real hardware, so
-please edit it as more gets tested — right now most of it rests on one
-person's board.
+- ALCM v0.0.14 or newer
+- The Refloat package on your motor controller
+- In Refloat's settings, **Specs > LED Type** set to **External Module**
 
-## Confirmation status
+## What an app can do
 
-| App / Tool | Status |
-|---|---|
+- Change headlight brightness
+- Change status bar brightness
+- Turn lights on and off
+- [Lock your board](#locking-your-board)
+
+Apps can't change animations, your custom color, the beeper or duty alerts. Use the [board's own controls](Everyday-Use) for those.
+
+### Using the app and the board together
+
+The most recent change wins. If you set brightness on the board, it stays that way until you actually move the slider in the app. Brightness you set in an app is saved when the board shuts down normally, just like settings on the board.
+
+## Tested apps
+
+Most of this rests on testing on one person's board. If you try these or another app, please let me know how it goes.
+
+| App | Status |
+| --- | --- |
 | Floaty | ✅ Confirmed |
-| Refloat CFG ▸ LEDs (v1.0) | ✅ Confirmed |
+| Refloat's settings screen (CFG, LEDs section, v1.0) | ✅ Confirmed |
 | Float Control | 🟡 Reported working, not independently confirmed |
 
-If you test with any of these (or another app) and it works — or doesn't —
-please update this table.
+### Floaty
 
-## What ALCM actually reads from the protocol
+- Press and hold the headlight button in the app to turn the headlights on or off.
+- Use the brightness sliders to change brightness.
+- At minimum status brightness, the status bar stays barely on.
 
-This matters for understanding *why* so many Refloat LED settings say "no
-effect" below: ALCM has one headlight channel and one status-bar strip, not
-the front/rear multi-strip setup Refloat's LED config is designed for. Out of
-everything Refloat sends on each poll, ALCM's firmware only reads three
-things:
+### Refloat's settings screen
 
-1. **Headlight brightness** (0-100%)
-2. **Status bar brightness** (0-100%)
-3. **Lock state** (whether the phone app's "Lock" feature is active)
+ALCM has one set of headlights and one status bar, so most of Refloat's LED settings don't apply. These do:
 
-Everything else Refloat sends (duty cycle, ERPM, current, voltage, a separate
-"idle brightness" channel, etc.) is not read by ALCM. This is also why all the
-Front/Rear/Taillight strip settings, and per-channel mode/color/speed
-settings, have no effect — Floatwheel kits don't have that hardware, so there's nothing
-on this side to receive those concepts.
+| Setting | What it does on ALCM |
+| --- | --- |
+| **General: LEDs On** | Turns the headlights and status bar on or off together |
+| **General: Headlights On** | Chooses which brightness settings apply (see below). It doesn't turn the headlights on or off by itself |
+| **Headlights: Headlights Brightness** | Sets headlight brightness when Headlights On is checked |
+| **Front: Front Brightness** | Should set headlight brightness when Headlights On is unchecked. Not yet tested on a real board |
+| **Status: Status Brightness (Headlights On)** | Sets status bar brightness when Headlights On is checked |
+| **Status: Status Brightness (Headlights Off)** | Sets status bar brightness when Headlights On is unchecked |
 
-A brightness value only takes effect on ALCM when it *changes* from what was
-last reported — a poll reply that just re-confirms the same value won't
-overwrite a brightness you changed locally via the board's button.
+Everything else has no effect, including all colors, modes and speeds, and the Rear and Taillights sections. ALCM always fades its lights when they change or switch direction, and it always turns the headlights off when you pick up the board, whatever these settings say.
 
-## Floaty
+## Locking your board
 
-Confirmed working:
-- Enable/disable the headlights by press-and-holding the headlight button in
-  the app
-- Brightness sliders increase/decrease headlight brightness
-- **Note:** at minimum status brightness, the status LEDs remain on (barely)
+When you lock your board from an app:
 
-## Refloat CFG ▸ LEDs (v1.0)
+- The headlights turn off.
+- The status bar slowly breathes red at full brightness, even if you've turned your lights off or down.
+- The button and footpad sensors stop working, and you'll hear a steady tone while you hold the button or press a footpad. A muted beeper silences this tone.
 
-Tested field-by-field against a real board. "No effect" means ALCM ignores
-that setting entirely (see "What ALCM actually reads" above).
+Unlocking from the app returns the board to normal, with your usual brightness.
 
-### General
+> [!IMPORTANT]
+> **A locked board stays on until you unlock it.** The button won't turn it off, and it won't turn itself off after 10 minutes, so it keeps using battery. Unlock it when you're done.
 
-| Setting | Effect on ALCM |
-|---|---|
-| **LEDs On** | Enabled: both headlights and status bar on. Disabled: both off. |
-| **Headlights On** | No direct effect on the headlights themselves — but see note below. Transitions status LED brightness between the "headlights on" and "headlights off" set points (see Status section). |
-| **Headlights Transition** | No effect. ALCM always fades out/in on headlight transitions regardless of this setting. |
-| **Direction Transition** | No effect. ALCM always fades out/in on direction change regardless of this setting. |
-| **Lights Off When Lifted** | No effect. ALCM always turns lights off when lifted. |
-| **Status On Front When Lifted** | No effect. |
+## Still unconfirmed
 
-> **Note on "Headlights On":** per `lcm.c`, this checkbox does more than the
-> name suggests. When it's on, ALCM's headlight brightness is driven by
-> **Headlights ▸ Headlights Brightness**; when it's off, ALCM's headlight
-> brightness is driven by **Front ▸ Front Brightness** instead (Refloat
-> repurposes its "front strip" brightness as ALCM's headlight brightness in
-> this state). So "Front Brightness" isn't *always* a no-op — it only takes
-> over once "Headlights On" is unchecked. This is confirmed against the
-> source but hasn't been independently verified on hardware yet — worth a
-> quick test if anyone has the setup.
+These haven't been independently checked. If you can test one, please let me know.
 
-### Front / Rear / Taillights
-
-No effect from any Front, Rear, or Taillights setting (Mode, Brightness,
-Primary/Secondary Color, Speed) — ALCM doesn't have separate front/rear/tail
-strips, just one headlight channel and one status bar. The one exception is
-Front Brightness under the "Headlights On" condition noted above.
-
-### Headlights
-
-| Setting | Effect on ALCM |
-|---|---|
-| **Headlights Mode** | No effect |
-| **Headlights Brightness** | Controls headlight max brightness (when "Headlights On" is checked — see note above) |
-| **Headlights Primary Color** | No effect |
-| **Headlights Secondary Color** | No effect |
-| **Headlights Speed** | No effect |
-
-### Status
-
-| Setting | Effect on ALCM |
-|---|---|
-| **Status Brightness (Headlights Off)** | Sets status bar brightness when "Headlights On" is unchecked |
-| **Status Brightness (Headlights On)** | Sets status bar brightness when "Headlights On" is checked |
-
-Everything not listed above: no effect.
-
-## Lock feature
-
-Refloat's phone-app "Lock" feature is wired up on ALCM's side. When the app locks the board:
-
-- Headlights are forced off
-- The status bar switches to a slow red breathing animation
-- Holding the power button while locked sounds a distinct "inhibited input"
-  buzzer tone
-- Unlocking returns the headlights to their normal brightness
-
-## Known open questions
-
-- Float Control has been reported as working but not independently confirmed
-  by anyone who's also checked the source or a board.
-- The "Headlights On" / Front Brightness interaction above needs a hardware
-  check.
-- Only Refloat CFG v1.0 and Floaty have been tested; other LCM-protocol apps
-  are unverified.
+- Float Control support
+- The Front Brightness behavior above
+- Apps other than Floaty and Refloat's settings screen

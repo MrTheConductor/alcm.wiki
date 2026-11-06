@@ -1,32 +1,57 @@
-## Overview
+# Duty Cycle Warning
 
-The LCM continuously monitors the VESC's motor duty cycle while riding. Duty cycle is a measure of how hard the motor controller is working relative to its available headroom — as it climbs toward 100%, the controller is running out of room to deliver more power, which is the condition that precedes a sudden power cutout ("nosedive"). The status bar LEDs give the rider a progressive, at-a-glance warning as duty cycle rises, so there's time to react before it becomes a hard cutout.
+## What is duty cycle?
 
-This indicator only appears when it's relevant — below the warning threshold, the status bar behaves normally (showing battery level, or going dark while cruising).
+Duty cycle is how close your motor is to its limit. Think of it like a car's engine approaching redline. As it climbs toward 100%, the motor has less and less power left in reserve. If you keep demanding more when nothing is left, the board can suddenly lose its ability to keep you balanced. That's called a nosedive.
 
-## What the rider will observe
+Going fast, climbing a hill, accelerating hard, carrying more weight or riding on a low battery all push duty cycle higher.
 
-| Duty cycle | Status bar LEDs | Sound |
-|---|---|---|
-| Below 70% | Normal riding display (battery level or off) | None |
-| 70% – 89% | **Green** bar, proportional to duty cycle | None |
-| 90% and above | **Red** bar | Continuous alarm |
+ALCM watches duty cycle while you ride and warns you as it climbs, so you have time to react.
 
-The green/red bar works like a fuel gauge: it fills from left to right as duty cycle increases, one LED per 10%. For example, 70% duty cycle lights 7 LEDs, 80% lights 8, 90% lights 9 (and turns red), and 100% lights all 10.
+## What you'll see and hear
 
-The bar updates live and tracks duty cycle in real time — it's not a one-time alert. If you ease off and duty cycle drops back below 70%, the bar clears and the normal display returns immediately. If it climbs further, more LEDs light up (and past 90%, the alarm starts).
+| Duty cycle | Status bar | Sound |
+| --- | --- | --- |
+| Below 70% | Your normal riding display | None |
+| 70-89% | 🟢 **Green** bar | None |
+| 90% and above | 🔴 **Red** bar | Fast, repeating alarm |
 
-## What it means
+The bar works like a fuel gauge, with one LED for each 10%. At 70%, 7 LEDs light up. At 80%, 8 do. At 90%, 9 light up and the bar turns red. At 100%, all 10 are lit.
 
-- **Green bar (70–89%):** The motor controller is working hard — typically from accelerating hard, climbing a hill, or riding at high speed. This is a heads-up, not an emergency: it's telling you that you're approaching the point where the system has less power in reserve.
-- **Red bar + alarm (90%+):** The controller is close to its limit. Continuing to demand more power at this point risks the motor controller being unable to keep up, which can result in a sudden loss of power ("cutout" or "nosedive"). This is the same condition the audible alarm has always warned about — it hasn't changed, only the LEDs now show *how close* you are to it as it happens, instead of just a single fixed warning point.
+The bar updates as you ride. Ease off and it shrinks. Drop below 70% and your normal display comes back.
 
-## What action should be taken
+Once the alarm starts, it keeps going until duty cycle drops below 85%. Between 85% and 89%, you may see a green bar while the alarm is still sounding. That's normal, and it means you still need to back off a little more.
 
-- **On green:** Ease off the throttle slightly, or expect that hard acceleration/climbing will have less headroom than usual (e.g., riding double weight, heavy cargo, low battery, or a steep hill). No need to panic — just be aware you're pushing the system.
-- **On red + alarm:** Reduce speed/power immediately. Lean back and let off the throttle until the alarm stops and the bar clears. Continuing to push at this point is the highest-risk condition for an unexpected power cutout.
+## What to do
 
-## Notes
+- **🟢 Green bar:** this is a heads-up, not an emergency. Ease off, and expect less power in reserve for accelerating or climbing.
+- **🔴 Red bar and alarm:** **slow down right away.** Keep slowing until the alarm stops and the bar clears. This is when you're most at risk of a nosedive.
 
-- The warning is based on duty cycle in the forward/accelerating direction only — hard braking does not trigger the gauge or alarm.
-- The gauge temporarily takes over the status bar while active; once duty cycle drops back under 70%, whatever the status bar would normally be showing (battery level, ride animation, etc.) resumes automatically.
+## Turning duty alerts off
+
+Some riders get these alerts from a phone app and don't want them from the board too. To turn the gauge and alarm off or back on, **click the button 4 times**:
+
+- 🟢 A green flash means alerts are now **on**.
+- 🔴 A red flash means alerts are now **off**.
+
+With alerts off, the status bar stays on your normal riding display at any duty cycle, and the alarm won't sound. Alerts are on by default. Your choice is [saved when the board shuts down](Everyday-Use#when-your-choices-are-saved).
+
+If you turn alerts off while the alarm is sounding, the alarm stops the next time your speed or duty cycle changes, which should be almost immediately.
+
+> [!CAUTION]
+> Turning alerts off only removes the warning. It doesn't change what your board can do, and you can still nosedive. Only turn alerts off if you have another way to get these warnings.
+
+> [!NOTE]
+> The 4-click toggle requires a version newer than v0.1.1.
+
+## Other things that can hide the warning
+
+- **Muted beeper:** the [alarm is silent](Everyday-Use#muting-the-beeper), though the gauge still shows.
+- **Lights off:** the [gauge doesn't show](Everyday-Use#turning-the-lights-on-or-off), though the alarm still sounds.
+- **Both:** you get no duty warning at all.
+
+## Good to know
+
+- Fault alarms are separate. Turning duty alerts off doesn't affect them. See [Fault Mode](Fault-Mode).
+- The gauge takes over the status bar while it's active, including over the low-battery display and riding animations.
+- The gauge and alarm work in both directions of travel.
